@@ -107,7 +107,7 @@ export default {
           icon: "steam",
         },
         {
-          path: this.discordData?.instant_invite || "https://discord.gg/CHuxFSd",
+          path: this.discordData?.instant_invite || "https://discord.gg/JGFStNTu",
           title: "Discord",
           subtitle: getDiscordStats(this.discordData),
           icon: "discord",
