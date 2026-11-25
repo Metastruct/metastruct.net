@@ -4,7 +4,7 @@ export const SHORT_LINKS = {
   "/gitlab": "https://gitlab.com/metastruct",
   "/github": "https://github.com/metastruct",
   "/msdnaa": "https://www3.metastruct.net/msdnaa",
-  "/discord": "https://discord.gg/JGFStNTu",
+  "/discord": "https://discord.gg/9qDq33zUMK",
   "/re": "https://g2cf.metastruct.net/reauth",
 };
 
