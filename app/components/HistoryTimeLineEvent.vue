@@ -1,5 +1,5 @@
 <template>
-  <div :id="dateString" class="timeline-event" :class="{ 'is-left': isLeft, 'is-right': !isLeft }">
+  <div :id="anchor" class="timeline-event" :class="{ 'is-left': isLeft, 'is-right': !isLeft }">
     <client-only>
       <EditButton v-if="isStaff" @start="$emit('edit')" />
     </client-only>
@@ -24,7 +24,7 @@
       </div>
       <div class="card-content">
         <h1 class="title">
-          <nuxt-link class="has-text-primary-light" :to="`#${dateString}`">{{ name }}</nuxt-link>
+          <nuxt-link class="has-text-primary-light" :to="`#${anchor}`">{{ name }}</nuxt-link>
         </h1>
         <p v-if="description" style="white-space: pre-wrap">{{ description }}</p>
         <p class="mt-4 is-size-7 has-text-white-ter" :title="date.toLocaleDateString('en-US')">
@@ -45,7 +45,7 @@ export default {
   components: {
     EditButton,
   },
-  props: ["imageUrl", "name", "description", "url", "date", "timeline", "isLeft"],
+  props: ["id", "imageUrl", "name", "description", "url", "date", "timeline", "isLeft"],
   setup() {
     return useUser();
   },
@@ -55,6 +55,11 @@ export default {
     return { imageBroken: false, fitRatio: null };
   },
   computed: {
+    // metaconcord ids are unique date-prefixed slugs; several events share a
+    // date, so the date on its own cannot address one of them
+    anchor() {
+      return this.id || this.dateString;
+    },
     dateString() {
       const pad = n => String(n).padStart(2, "0");
       return `${this.date.getFullYear()}-${pad(this.date.getMonth() + 1)}-${pad(

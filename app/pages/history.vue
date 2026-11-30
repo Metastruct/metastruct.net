@@ -40,10 +40,17 @@ export default {
   data() {
     return { history: [], error: null };
   },
-  mounted() {
-    this.loadHistory();
+  async mounted() {
+    await this.loadHistory();
+    await this.$nextTick();
+    // the router already tried this hash against an empty page
+    this.scrollToHash(this.$route.hash);
   },
   methods: {
+    scrollToHash(hash) {
+      if (!hash || hash === "#") return;
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    },
     async loadHistory() {
       try {
         const data = await this.$mc("/history");

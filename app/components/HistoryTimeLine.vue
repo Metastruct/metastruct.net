@@ -12,7 +12,6 @@
           <HistoryTimeLineEvent
             v-for="(event, index) in events"
             v-bind="event"
-            :id="undefined"
             :key="event.id"
             :is-left="index % 2 == 0"
             :timeline="events"
